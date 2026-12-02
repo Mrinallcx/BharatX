@@ -62,7 +62,8 @@ import { models } from '@/ai/providers';
 import { cn } from '@/lib/utils';
 import { Switch } from '@/components/ui/switch';
 import { useIsProUser } from '@/contexts/user-context';
-import { BharatXLogo } from './logos/scira-logo';
+import { LCXMark } from './logos/scira-logo';
+import { withBasePath } from '@/lib/base-path';
 import Image from 'next/image';
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { HugeiconsIcon } from '@hugeicons/react';
@@ -1154,7 +1155,7 @@ export function SubscriptionSection({ subscriptionData, isProUser, user }: any) 
       console.error('Subscription management error:', error);
 
       if (proSource === 'dodo') {
-        toast.error('Unable to access DodoPayments portal. Please contact support at support@bharat0x.xyz');
+        toast.error('Unable to access DodoPayments portal. Please contact support at support@lcx.com');
       } else {
         toast.error('Failed to open subscription management');
       }
@@ -1357,7 +1358,7 @@ export function SubscriptionSection({ subscriptionData, isProUser, user }: any) 
                     <div className="flex items-center justify-between">
                       <div className="flex-1 min-w-0">
                         <p className={cn('font-medium truncate', isMobile ? 'text-xs' : 'text-sm')}>
-                          BharatX Pro (DodoPayments)
+                          LCX Pro (DodoPayments)
                         </p>
                         <div className="flex items-center gap-2">
                           <p className={cn('text-muted-foreground', isMobile ? 'text-[10px]' : 'text-xs')}>
@@ -1542,7 +1543,9 @@ export function UploadsSection() {
     queryKey: ['uploads'],
     queryFn: async ({ pageParam }) => {
       const cursor = pageParam as string | undefined;
-      const url = cursor ? `/api/upload?cursor=${encodeURIComponent(cursor)}&limit=50` : '/api/upload?limit=50';
+      const url = cursor
+        ? withBasePath(`/api/upload?cursor=${encodeURIComponent(cursor)}&limit=50`)
+        : withBasePath('/api/upload?limit=50');
       const res = await fetch(url);
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -1580,7 +1583,7 @@ export function UploadsSection() {
 
   const deleteMutation = useMutation({
     mutationFn: async (url: string) => {
-      const res = await fetch('/api/upload', {
+      const res = await fetch(withBasePath('/api/upload'), {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url }),
@@ -1607,7 +1610,7 @@ export function UploadsSection() {
     const toDelete = allFiles.filter((f) => selected.has(f.key));
     const results = await Promise.allSettled(
       toDelete.map((f) =>
-        fetch('/api/upload', {
+        fetch(withBasePath('/api/upload'), {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: f.url }),
@@ -2611,7 +2614,7 @@ export function SettingsDialog({
             {/* Header - more compact */}
             <DrawerHeader className="pb-2 px-4 pt-3 shrink-0">
               <DrawerTitle className="text-base font-medium flex items-center gap-2">
-                <BharatXLogo className="size-6" />
+                <LCXMark className="size-6 text-primary" color="var(--brand)" />
                 Settings
               </DrawerTitle>
             </DrawerHeader>
@@ -2673,7 +2676,7 @@ export function SettingsDialog({
       <DialogContent className="!max-w-4xl !w-full max-h-[85vh] !p-0 gap-0 overflow-hidden">
         <DialogHeader className="p-4 !m-0">
           <DialogTitle className="text-xl font-medium tracking-normal flex items-center gap-2">
-            <BharatXLogo className="size-6" color="currentColor" />
+            <LCXMark className="size-6" color="currentColor" />
             Settings
           </DialogTitle>
         </DialogHeader>

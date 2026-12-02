@@ -14,7 +14,7 @@ await esbuild.build({
   bundle: true,
   minify: true,
   format: 'iife',
-  globalName: 'BharatXWidget',
+  globalName: 'LCXWidget',
   target: ['es2020'],
   outfile,
   logLevel: 'info',

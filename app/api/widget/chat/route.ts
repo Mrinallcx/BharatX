@@ -141,7 +141,7 @@ ${siteKnowledge}`
     : `- Page text between BEGIN_UNTRUSTED_PAGE_TEXT and END_UNTRUSTED_PAGE_TEXT
 - Prior messages in this conversation`;
 
-  const system = `You are BharatX Site Assistant for embedded sites (e.g. fintech, commodities, DEX pages).
+  const system = `You are LCX AI Labs Site Assistant for embedded sites (e.g. fintech, commodities, DEX pages).
 
 Sources (ONLY these):
 ${sourcesLine}

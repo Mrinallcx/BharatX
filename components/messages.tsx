@@ -3,7 +3,7 @@ import { Message } from '@/components/message';
 import { DataUIPart, isToolUIPart } from 'ai';
 import { EnhancedErrorDisplay } from '@/components/message';
 import { MessagePartRenderer } from '@/components/message-parts';
-import { BharatXLogoHeader } from '@/components/scira-logo-header';
+import { LcxChatAssistantIcon } from '@/components/logos/lcx-chat-assistant';
 import { deleteTrailingMessages } from '@/app/actions';
 import { ChatMessage, CustomUIDataTypes } from '@/lib/types';
 import { UseChatHelpers } from '@ai-sdk/react';
@@ -306,6 +306,16 @@ const Messages: React.FC<MessagesProps> = ({
     return false;
   }, [memoizedMessages, status, isActiveAssistantSkeleton]);
 
+  /** Assistant row already shows the mark on step-start — avoid a second icon in the loader slot */
+  const shouldShowStandaloneLoaderIcon = useMemo(() => {
+    if (status === 'submitted') return true;
+    if (status === 'streaming') {
+      const lastMessage = memoizedMessages[memoizedMessages.length - 1];
+      return lastMessage?.role === 'user';
+    }
+    return false;
+  }, [status, memoizedMessages]);
+
   // No useEffect here - let the parent handle scrolling when it receives streaming data
 
   // Add effect for auto-scrolling reasoning content
@@ -423,21 +433,7 @@ const Messages: React.FC<MessagesProps> = ({
           className={`flex items-start ${shouldReserveLoaderMinHeight ? 'min-h-[calc(100vh-18rem)]' : ''} !m-0 !p-0`}
         >
           <div className="w-full !m-0 !p-0">
-            <BharatXLogoHeader />
-            <div className="flex space-x-2 ml-8 mt-2">
-              <div
-                className="w-2 h-2 rounded-full bg-muted-foreground dark:bg-muted-foreground animate-bounce"
-                style={{ animationDelay: '0ms' }}
-              ></div>
-              <div
-                className="w-2 h-2 rounded-full bg-muted-foreground dark:bg-muted-foreground animate-bounce"
-                style={{ animationDelay: '150ms' }}
-              ></div>
-              <div
-                className="w-2 h-2 rounded-full bg-muted-foreground dark:bg-muted-foreground animate-bounce"
-                style={{ animationDelay: '300ms' }}
-              ></div>
-            </div>
+            {shouldShowStandaloneLoaderIcon ? <LcxChatAssistantIcon className="ml-0.5" /> : null}
           </div>
         </div>
       )}

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { BharatXLogo } from '@/components/logos/scira-logo';
+import { LCXLogoFull } from '@/components/logos/lcx-logo-full';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
 
@@ -10,22 +10,21 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="hidden lg:flex lg:w-1/2 h-full bg-muted/30 flex-col">
         <div className="flex-1 flex flex-col justify-between p-12">
           <div className="flex items-center gap-2">
-            <Link href="/" className="flex items-center gap-2">
-              <BharatXLogo className="size-8" />
-              <span className="text-lg font-medium">BharatX</span>
+            <Link href="/" className="flex items-center gap-2" aria-label="LCX home">
+              <LCXLogoFull height={40} />
             </Link>
           </div>
 
           <div className="space-y-8">
             <div>
-              <h2 className="text-3xl font-semibold text-foreground mb-3">AI Search that actually understands you</h2>
-              <p className="text-muted-foreground">Skip the ads. Get real answers. From the latest AI models.</p>
+              <h2 className="text-3xl font-semibold text-foreground mb-3">{`LCX AI Labs`}</h2>
+              <p className="text-muted-foreground">The Financial Layer for Autonomous AI. AI products for humans and AI agents.</p>
             </div>
           </div>
 
           <div className="space-y-3">
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
-              <a href="https://github.com/Mrinallcx/BharatX" target="_blank" className="hover:text-foreground transition-colors">
+              <a href="https://lcx.ai" target="_blank" className="hover:text-foreground transition-colors">
                 Open Source
               </a>
               <span>•</span>
@@ -44,7 +43,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               </a>{' '}
               •{' '}
               <a
-                href="https://github.com/Mrinallcx/BharatX"
+                href="https://lcx.ai"
                 target="_blank"
                 className="hover:text-foreground transition-colors"
               >

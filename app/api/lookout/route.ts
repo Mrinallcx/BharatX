@@ -172,7 +172,7 @@ function getSystemPromptForSearchMode(searchMode: string): string {
   const primaryToolName = toolNamesForMode[0];
   const isFinAgent = searchMode === 'finagent';
 
-  const basePrompt = `# BharatX Scheduled Research Assistant
+  const basePrompt = `# LCX AI Labs Scheduled Research Assistant
 
 You are an advanced research assistant focused on deep analysis and comprehensive understanding, with a focus on being backed by citations.
 

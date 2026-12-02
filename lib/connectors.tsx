@@ -1,5 +1,7 @@
 import { JSX, SVGProps } from 'react';
 import Supermemory from 'supermemory';
+import { getAppOrigin } from '@/lib/site-metadata';
+import { APP_BASE_PATH } from '@/lib/base-path';
 
 function getClient() {
   return new Supermemory({
@@ -100,9 +102,10 @@ export const CONNECTOR_CONFIGS: Record<ConnectorProvider, ConnectorConfig> = {
 
 function getBaseUrl() {
   if (process.env.NODE_ENV === 'development') {
-    return process.env.NGROK_URL || 'http://localhost:3000';
+    const origin = (process.env.NGROK_URL || 'http://localhost:3000').replace(/\/$/, '');
+    return `${origin}${APP_BASE_PATH}`;
   }
-  return 'https://bharat0x.xyz';
+  return getAppOrigin();
 }
 
 export async function createConnection(provider: ConnectorProvider, userId: string) {

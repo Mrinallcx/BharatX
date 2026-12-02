@@ -110,7 +110,7 @@ function isAgentThorMetaText(text: string): boolean {
   return metaPatterns.some((pattern) => pattern.test(trimmed));
 }
 import { UseChatHelpers } from '@ai-sdk/react';
-import { BharatXLogoHeader } from '@/components/scira-logo-header';
+import { LcxChatAssistantIcon } from '@/components/logos/lcx-chat-assistant';
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 
@@ -612,7 +612,7 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
       if (partIndex === firstStepStartIndex) {
         return (
           <div key={`${messageIndex}-${partIndex}-step-start-logo`} className="!m-0 !p-0">
-            <BharatXLogoHeader />
+            <LcxChatAssistantIcon />
           </div>
         );
       }
@@ -700,8 +700,8 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
                     {/* Header */}
                     <div className="px-4 py-3 border-b border-[hsl(var(--border))] bg-[hsl(var(--muted))]">
                       <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-lg bg-[hsl(var(--primary))]/10 flex items-center justify-center">
-                          <MapPin className="h-4 w-4 text-[hsl(var(--primary))]" />
+                        <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                          <MapPin className="h-4 w-4 text-primary" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2">
@@ -736,8 +736,8 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
                       {places.map((place: any, index: number) => (
                         <div key={place.place_id || index} className="py-3">
                           <div className="flex items-start gap-3">
-                            <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-[hsl(var(--primary))]/10 flex items-center justify-center">
-                              <MapPin className="h-4 w-4 text-[hsl(var(--primary))]" />
+                            <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center">
+                              <MapPin className="h-4 w-4 text-primary" />
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between gap-3">
@@ -1487,8 +1487,8 @@ export const MessagePartRenderer = memo<MessagePartRendererProps>(
                     <div className="px-2 py-2 border-b border-[hsl(var(--border))] bg-[hsl(var(--muted))]">
                       <div className="flex items-center justify-between w-full">
                         <div className="flex items-center gap-3">
-                          <div className="h-8 w-8 rounded-lg bg-[hsl(var(--primary))]/10 flex items-center justify-center shrink-0">
-                            <MemoryIcon className="h-4 w-4 text-[hsl(var(--primary))]" />
+                          <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                            <MemoryIcon className="h-4 w-4 text-primary" />
                           </div>
                           <h3 className="text-sm font-semibold">
                             {count} Memor{count !== 1 ? 'ies' : 'y'} Found

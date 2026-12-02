@@ -18,7 +18,8 @@ import { TextShimmer } from '@/components/core/text-shimmer';
 import { cn } from '@/lib/utils';
 import { type XQLMessage } from '@/app/api/xql/route';
 import { highlight } from 'sugar-high';
-import { BharatXLogo } from '@/components/logos/scira-logo';
+import { LCXMark } from '@/components/logos/scira-logo';
+import { withBasePath } from '@/lib/base-path';
 
 export default function XQLPage() {
   const [input, setInput] = useState<string>('');
@@ -30,7 +31,7 @@ export default function XQLPage() {
 
   const { messages, sendMessage, status } = useChat<XQLMessage>({
     transport: new DefaultChatTransport({
-      api: '/api/xql',
+      api: withBasePath('/api/xql'),
     }),
     onError: (error) => {
       toast.error('Query failed', {
@@ -89,7 +90,7 @@ export default function XQLPage() {
         )}
       >
         <div className="flex items-center justify-center gap-2 sm:gap-3 mb-6 sm:mb-8 text-2xl sm:text-3xl md:text-5xl font-be-vietnam-pro -tracking-normal font-medium">
-          <span className="text-foreground">Bharat</span>
+          <span className="text-foreground">LCX</span>
           <div className="flex items-center relative">
             <XLogoIcon className="size-6 sm:size-8 md:size-12 text-foreground -mr-1 sm:-mr-2 font-medium" />
             <h1 className="text-foreground">QL</h1>
@@ -172,7 +173,7 @@ export default function XQLPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {[
                 {
-                  query: 'BharatX tweets from last week',
+                  query: 'LCX AI Labs tweets from last week',
                   description: 'Popular content with date range',
                 },
                 {
@@ -411,9 +412,9 @@ export default function XQLPage() {
                       <CardContent className="p-0">
                         <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4">
                           <div className="flex items-center gap-2 min-w-0">
-                            <BharatXLogo className="size-6 text-foreground flex-shrink-0" />
+                            <LCXMark className="size-6 text-primary flex-shrink-0" color="var(--brand)" />
                             <span className="font-semibold text-foreground text-sm sm:text-base">
-                              BharatX found {citations.length} Posts
+                              LCX AI Labs found {citations.length} Posts
                             </span>
                           </div>
 
@@ -447,7 +448,7 @@ export default function XQLPage() {
                                 if (tweetId) {
                                   return (
                                     <div key={i} className="w-full max-w-lg sm:max-w-xl tweet-wrapper-sheet">
-                                      <Tweet id={tweetId} apiUrl={`/api/tweet/${tweetId}`} />
+                                      <Tweet id={tweetId} apiUrl={withBasePath(`/api/tweet/${tweetId}`)} />
                                     </div>
                                   );
                                 }

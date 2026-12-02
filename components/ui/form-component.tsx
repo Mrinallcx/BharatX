@@ -38,6 +38,7 @@ import {
   MAX_INDICATORS,
   getIndicatorMeta,
 } from '@/lib/ta/indicators-meta';
+import { withBasePath } from '@/lib/base-path';
 
 import { track } from '@vercel/analytics';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -1176,7 +1177,7 @@ const ModelSwitcher: React.FC<ModelSwitcherProps> = React.memo(
                         </>
                       ) : (
                         <div className="flex items-center gap-3 flex-wrap">
-                          <span className="text-xl sm:text-2xl font-be-vietnam-pro">BharatX</span>
+                          <span className="text-xl sm:text-2xl font-be-vietnam-pro">LCX AI Labs</span>
                           <ProBadge className="!text-white !bg-white/20 !ring-white/30 font-extralight" />
                         </div>
                       )}
@@ -1265,7 +1266,7 @@ const ModelSwitcher: React.FC<ModelSwitcherProps> = React.memo(
               <div className="flex items-center gap-4">
                 <CheckIcon className="size-4 text-primary flex-shrink-0" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium text-foreground">BharatX Lookout</p>
+                  <p className="text-sm font-medium text-foreground">LCX Lookout</p>
                   <p className="text-xs text-muted-foreground">Automated search monitoring on your schedule</p>
                 </div>
               </div>
@@ -2890,7 +2891,7 @@ const FormComponent: React.FC<FormComponentProps> = ({
                 return 'webm';
               })();
               formData.append('audio', audioBlob, `recording.${extension}`);
-              const response = await fetch('/api/transcribe', {
+              const response = await fetch(withBasePath('/api/transcribe'), {
                 method: 'POST',
                 body: formData,
               });
@@ -3023,7 +3024,7 @@ const FormComponent: React.FC<FormComponentProps> = ({
 
     try {
       console.log('Uploading file:', file.name, file.type, file.size);
-      const response = await fetch('/api/upload', {
+      const response = await fetch(withBasePath('/api/upload'), {
         method: 'POST',
         body: formData,
       });
@@ -4427,7 +4428,7 @@ const FormComponent: React.FC<FormComponentProps> = ({
               <div className="flex items-center gap-4">
                 <CheckIcon className="size-4 text-primary flex-shrink-0" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium text-foreground">BharatX Lookout</p>
+                  <p className="text-sm font-medium text-foreground">LCX Lookout</p>
                   <p className="text-xs text-muted-foreground">Automated search monitoring on your schedule</p>
                 </div>
               </div>

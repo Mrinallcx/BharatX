@@ -1,6 +1,7 @@
 import { Resend } from 'resend';
 import { serverEnv } from '@/env/server';
 import SearchCompletedEmail from '@/components/emails/lookout-completed';
+import { LCX_AI, absoluteUrl, getAppOrigin } from '@/lib/site-metadata';
 
 const resend = new Resend(serverEnv.RESEND_API_KEY);
 
@@ -19,13 +20,15 @@ export async function sendLookoutCompletionEmail({
 }: SendLookoutCompletionEmailParams) {
   try {
     const data = await resend.emails.send({
-      from: 'BharatX <noreply@bharat0x.xyz>',
+      from: `${LCX_AI.siteName} <noreply@lcx.ai>`,
       to: [to],
-      subject: `Lookout Complete: ${chatTitle}`,
+      subject: `Lookout complete — ${chatTitle} | ${LCX_AI.siteName}`,
       react: SearchCompletedEmail({
         chatTitle,
         assistantResponse,
         chatId,
+        appUrl: getAppOrigin(),
+        iconUrl: absoluteUrl('/lcx-icon.png'),
       }),
     });
 

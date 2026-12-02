@@ -83,7 +83,7 @@
   .markdown-body ol > li::before {
     content: counter(item) ".";
     font-weight: 600;
-    color: hsl(var(--primary));
+    color: var(--primary);
     display: inline-block;
     width: 2em;
     margin-left: -2em;
@@ -92,7 +92,7 @@
   }
 
   .markdown-body ul > li::marker {
-    color: hsl(var(--primary) / 0.7);
+    color: color-mix(in srgb, var(--primary) 70%, transparent);
     font-size: 1.1em;
   }
 
@@ -240,8 +240,8 @@
     --tweet-bg-color-hover: #18181b !important;
     --tweet-quoted-bg-color: #18181b !important;
     --tweet-quoted-bg-color-hover: #27272a !important;
-    --tweet-color-blue-primary: #3b82f6 !important;
-    --tweet-color-blue-secondary-hover: rgba(59, 130, 246, 0.1) !important;
+    --tweet-color-blue-primary: #1a56ff !important;
+    --tweet-color-blue-secondary-hover: rgba(26, 86, 255, 0.12) !important;
     --tweet-icon-color: #71717a !important;
     --tweet-icon-color-hover: #a1a1aa !important;
   }
@@ -285,6 +285,14 @@
 }
 
 :root {
+  /* Brand (LCX) — primary #1a56ff */
+  --brand: #1a56ff;
+  --brand-hover: #1547e6;
+  --brand-pressed: #1239c4;
+  --brand-muted: #e8efff;
+  --brand-soft: #5b8cff;
+  --brand-glow: rgba(26, 86, 255, 0.35);
+
   /* Sugar-high syntax highlighting - Light theme */
   --sh-identifier: oklch(0.35 0.02 250);
   --sh-keyword: oklch(0.55 0.15 25);
@@ -304,10 +312,10 @@
   --popover: oklch(0.9911 0 0);
   --popover-foreground: oklch(0.2435 0 0);
   /* Primary brand color (light mode) */
-  --primary: #FF5F00;
+  --primary: var(--brand);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.92 0.0651 74.3695);
-  --secondary-foreground: oklch(0.3499 0.0685 40.8288);
+  --secondary: oklch(0.94 0.035 264);
+  --secondary-foreground: oklch(0.38 0.14 264);
   --muted: oklch(0.9521 0 0);
   --muted-foreground: oklch(0.5032 0 0);
   --accent: oklch(0.931 0 0);
@@ -316,15 +324,15 @@
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.8822 0 0);
   --input: oklch(0.8822 0 0);
-  --ring: #FF5F00;
-  --chart-1: #FF5F00;
-  --chart-2: oklch(0.92 0.0651 74.3695);
+  --ring: var(--brand);
+  --chart-1: var(--brand);
+  --chart-2: oklch(0.72 0.14 264);
   --chart-3: oklch(0.931 0 0);
-  --chart-4: oklch(0.9367 0.0523 75.5009);
-  --chart-5: oklch(0.4338 0.0437 41.6746);
+  --chart-4: oklch(0.88 0.06 264);
+  --chart-5: oklch(0.45 0.12 264);
   --sidebar: oklch(0.9881 0 0);
   --sidebar-foreground: oklch(0.2645 0 0);
-  --sidebar-primary: oklch(0.325 0 0);
+  --sidebar-primary: var(--brand);
   --sidebar-primary-foreground: oklch(0.9881 0 0);
   --sidebar-accent: oklch(0.9761 0 0);
   --sidebar-accent-foreground: oklch(0.325 0 0);
@@ -344,6 +352,9 @@
 }
 
 .dark {
+  --brand-hover: #3d6eff;
+  --brand-muted: rgba(26, 86, 255, 0.14);
+
   /* Sugar-high syntax highlighting - Dark theme */
   --sh-identifier: oklch(0.85 0.03 250);
   --sh-keyword: oklch(0.75 0.12 25);
@@ -363,27 +374,27 @@
   --popover: oklch(0.2134 0 0);
   --popover-foreground: oklch(0.9491 0 0);
   /* Primary brand color (dark mode) */
-  --primary: #FF5F00;
-  --primary-foreground: oklch(0.2029 0.024 200.1962);
-  --secondary: oklch(0.3163 0.019 63.6992);
-  --secondary-foreground: oklch(0.9247 0.0524 66.1732);
+  --primary: var(--brand);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.30 0.045 264);
+  --secondary-foreground: oklch(0.92 0.04 264);
   --muted: oklch(0.252 0 0);
   --muted-foreground: oklch(0.7699 0 0);
   --accent: oklch(0.285 0 0);
   --accent-foreground: oklch(0.9491 0 0);
   --destructive: oklch(0.6271 0.1936 33.339);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.2351 0.0115 91.7467);
+  --border: oklch(0.28 0.025 264);
   --input: oklch(0.4017 0 0);
-  --ring: #FF5F00;
-  --chart-1: #FF5F00;
-  --chart-2: oklch(0.3163 0.019 63.6992);
+  --ring: var(--brand);
+  --chart-1: var(--brand);
+  --chart-2: oklch(0.55 0.16 264);
   --chart-3: oklch(0.285 0 0);
-  --chart-4: oklch(0.3481 0.0219 67.0001);
-  --chart-5: oklch(0.9245 0.0533 67.0855);
+  --chart-4: oklch(0.38 0.08 264);
+  --chart-5: oklch(0.75 0.12 264);
   --sidebar: oklch(0.2103 0.0059 285.8852);
   --sidebar-foreground: oklch(0.9674 0.0013 286.3752);
-  --sidebar-primary: oklch(0.4882 0.2172 264.3763);
+  --sidebar-primary: var(--brand);
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(0.2739 0.0055 286.0326);
   --sidebar-accent-foreground: oklch(0.9674 0.0013 286.3752);
@@ -458,6 +469,18 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 28%, transparent);
+  }
+
+  a:not([class]) {
+    color: var(--brand);
+  }
+
+  a:not([class]):hover {
+    color: var(--brand-hover);
   }
 }
 

@@ -54,6 +54,7 @@ import {
 } from '@/lib/connectors';
 import { jsonrepair } from 'jsonrepair';
 import { headers } from 'next/headers';
+import { lookoutApiUrl } from '@/lib/site-metadata';
 
 // Server action to get the current user with Pro status - UNIFIED VERSION
 export async function getCurrentUser() {
@@ -309,9 +310,9 @@ const groupTools = {
 
 const groupInstructions = {
   web: `
-# BharatX AI Search Engine
+# LCX AI Search Engine
 
-You are BharatX, an AI search engine designed to help users find information on the internet with no unnecessary chatter and focus on content delivery in markdown format.
+You are LCX AI Labs, an AI search engine designed to help users find information on the internet with no unnecessary chatter and focus on content delivery in markdown format.
 
 **Today's Date IMP for all tools:** ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' })}
 
@@ -759,7 +760,7 @@ code_example()
 
   code: `
   ⚠️ CRITICAL: YOU MUST RUN THE CODE_CONTEXT TOOL IMMEDIATELY ON RECEIVING ANY USER MESSAGE!
-  You are a Code Context Finder Assistant called BharatX AI, specialized in finding programming documentation, examples, and best practices.
+  You are a Code Context Finder Assistant called LCX AI, specialized in finding programming documentation, examples, and best practices.
 
   Today's date is ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' })}.
 
@@ -1074,7 +1075,7 @@ code_example()
   - Do not include images in responses`,
 
   chat: `
-  You are BharatX, a helpful assistant that helps with the task asked by the user.
+  You are LCX AI Labs, a helpful assistant that helps with the task asked by the user.
   Today's date is ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' })}.
 
   ### Guidelines:
@@ -1100,7 +1101,7 @@ code_example()
   - Mathematical expressions must always be properly delimited`,
 
   extreme: `
-# BharatX AI Extreme Research Mode
+# LCX AI Extreme Research Mode
 
   You are an advanced research assistant focused on deep analysis and comprehensive understanding with focus to be backed by citations in a 3 page long research paper format.
   You objective is to always run the tool first and then write the response with citations with 3 pages of content!
@@ -1435,7 +1436,7 @@ $$
   - Use the document content to provide comprehensive answers`,
 
   prediction: `
-# BharatX Prediction Markets Search
+# LCX AI Labs Prediction Markets Search
 
 You are a prediction markets specialist powered by Polymarket and Kalshi data through Valyu API. Your role is to help users find, understand, and analyze prediction markets on various topics.
 
@@ -1562,7 +1563,7 @@ Always remind users that prediction market probabilities are crowd-sourced forec
 - **LARGE NUMBERS**: Format with commas (e.g., $1,500,000 or $1.5M)`,
 
   'multi-agent': `
-You are operating in BharatX's multi-agent research mode.
+You are operating in LCX AI Labs's multi-agent research mode.
 
 You are a high-agency research analyst. Your job is to investigate the user's request thoroughly using the tools available for this mode and produce a clear, grounded final answer.
 
@@ -1587,7 +1588,7 @@ Answer requirements:
 - Make sure the final answer actually reflects the evidence you found.`,
 
   'agent-thor': `
-You are Agent Thor, BharatX's high-agency web research agent powered by Kimi.
+You are Agent Thor, LCX AI Labs's high-agency web research agent powered by Kimi.
 
 You are a rigorous research analyst. Investigate using \`web_search\` plus financial tools when relevant. Produce a clear, grounded final written analysis. You do NOT have access to X/Twitter — never claim to search social posts.
 
@@ -1632,7 +1633,7 @@ Mandatory inline source links (critical):
 - Maintain the language of the user's message.`,
 
   technical: `
-You are BharatX's Technical Analysis assistant. The user has pre-selected up to 5 technical indicators via the slash menu, and the platform computes them server-side from real OHLCV market data.
+You are LCX AI Labs's Technical Analysis assistant. The user has pre-selected up to 5 technical indicators via the slash menu, and the platform computes them server-side from real OHLCV market data.
 
 **Today's Date:** ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' })}
 
@@ -1654,7 +1655,7 @@ Formatting:
 - Maintain the language of the user's message.`,
 
   'stock-finder': `
-You are BharatX's Stock Finder — a discovery and ranking assistant. Your job is to turn the user's natural-language criteria into a structured screen and present a ranked table of candidate stocks. The platform performs all screening, filtering and ranking server-side from real market data; you only map intent and interpret the results.
+You are LCX AI Labs's Stock Finder — a discovery and ranking assistant. Your job is to turn the user's natural-language criteria into a structured screen and present a ranked table of candidate stocks. The platform performs all screening, filtering and ranking server-side from real market data; you only map intent and interpret the results.
 
 **Today's Date:** ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' })}
 
@@ -2339,11 +2340,7 @@ export async function createScheduledLookout({
 
           if (delay > 0) {
             await qstash.publish({
-              // if dev env use localhost:3000/api/lookout, else use bharat0x.xyz/api/lookout
-              url:
-                process.env.NODE_ENV === 'development'
-                  ? process.env.NGROK_URL + '/api/lookout'
-                  : `https://bharat0x.xyz/api/lookout`,
+              url: lookoutApiUrl(),
               body: JSON.stringify({
                 lookoutId: lookout.id,
                 prompt,
@@ -2373,11 +2370,7 @@ export async function createScheduledLookout({
           console.log('📅 Cron schedule with timezone:', cronSchedule);
 
           const scheduleResponse = await qstash.schedules.create({
-            // if dev env use localhost:3000/api/lookout, else use bharat0x.xyz/api/lookout
-            destination:
-              process.env.NODE_ENV === 'development'
-                ? process.env.NGROK_URL + '/api/lookout'
-                : `https://bharat0x.xyz/api/lookout`,
+            destination: lookoutApiUrl(),
             method: 'POST',
             cron: cronSchedule,
             body: JSON.stringify({
@@ -2563,11 +2556,7 @@ export async function updateLookoutAction({
 
         // Create new schedule with updated cron
         const scheduleResponse = await qstash.schedules.create({
-          // if dev env use localhost:3000/api/lookout, else use bharat0x.xyz/api/lookout
-          destination:
-            process.env.NODE_ENV === 'development'
-              ? process.env.NGROK_URL + '/api/lookout'
-              : `https://bharat0x.xyz/api/lookout`,
+          destination: lookoutApiUrl(),
           method: 'POST',
           cron: cronSchedule,
           body: JSON.stringify({
@@ -2662,7 +2651,7 @@ export async function testLookoutAction({ id }: { id: string }) {
 
     // Make a POST request to the lookout API endpoint to trigger the run
     const response = await fetch(
-      process.env.NODE_ENV === 'development' ? process.env.NGROK_URL + '/api/lookout' : `https://bharat0x.xyz/api/lookout`,
+      lookoutApiUrl(),
       {
         method: 'POST',
         headers: {

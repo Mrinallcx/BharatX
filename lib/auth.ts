@@ -60,6 +60,8 @@ export const dodoPayments = process.env.DODO_PAYMENTS_API_KEY
   : null;
 
 export const auth = betterAuth({
+  baseURL: process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || undefined,
+  basePath: '/api/auth',
   rateLimit: {
     max: 50,
     window: 60,
@@ -436,6 +438,6 @@ export const auth = betterAuth({
     : []),
     nextCookies(),
   ],
-  trustedOrigins: ['http://localhost:3000', 'https://bharat0x.xyz', 'https://www.bharat0x.xyz'],
-  allowedOrigins: ['http://localhost:3000', 'https://bharat0x.xyz', 'https://www.bharat0x.xyz'],
+  trustedOrigins: ['http://localhost:3000', 'https://lcx.ai', 'https://www.lcx.ai'],
+  allowedOrigins: ['http://localhost:3000', 'https://lcx.ai', 'https://www.lcx.ai'],
 });

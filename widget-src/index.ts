@@ -1,12 +1,13 @@
 /**
- * BharatX embeddable page Q&A widget (IIFE → public/widget/v1.js).
+ * LCX embeddable page Q&A widget (IIFE → public/widget/v1.js).
  * Build: pnpm run build:widget
+ * Pass apiBase as the chat origin including the app prefix, e.g. https://lcx.ai/lcx-chat
  *
- * Design: mirrors BharatX main app — #FF5F00 accent, muted surfaces,
+ * Design: mirrors LCX main app — #1a56ff accent, muted surfaces,
  * orange-tinted user bubbles, full-width assistant prose, bounce-dot loader.
  */
 
-export interface BharatXWidgetInit {
+export interface LCXWidgetInit {
   siteKey: string;
   apiBase?: string;
   selector?: string;
@@ -81,7 +82,7 @@ function svg(inner: string, size = 20): SVGSVGElement {
   return d.documentElement as unknown as SVGSVGElement;
 }
 
-/* ── Styles (matches BharatX main app light mode) ── */
+/* ── Styles (matches LCX main app light mode) ── */
 
 function injectStyles(root: ShadowRoot): void {
   const s = document.createElement('style');
@@ -108,16 +109,16 @@ function injectStyles(root: ShadowRoot): void {
       padding: 10px 20px;
       border-radius: 999px;
       border: none;
-      background: #FF5F00;
+      background: #1a56ff;
       color: #fff;
       font-weight: 600;
       font-size: 14px;
-      box-shadow: 0 4px 20px rgba(255, 95, 0, 0.35), 0 1px 3px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 20px rgba(26, 86, 255, 0.35), 0 1px 3px rgba(0,0,0,0.08);
       outline: none;
       transition: background 0.15s, box-shadow 0.15s;
     }
-    .bxw-launcher:hover { background: #ea580c; }
-    .bxw-launcher:focus-visible { box-shadow: 0 0 0 3px rgba(255, 95, 0, 0.4); }
+    .bxw-launcher:hover { background: #1547e6; }
+    .bxw-launcher:focus-visible { box-shadow: 0 0 0 3px rgba(26, 86, 255, 0.4); }
     .bxw-launcher-icon { display: flex; }
 
     /* ───── Panel ───── */
@@ -139,7 +140,7 @@ function injectStyles(root: ShadowRoot): void {
     .bxw-panel.bxw-left  { left: 0;  right: auto; }
     .bxw-hidden { display: none !important; }
 
-    /* ───── Header (matches BharatX navbar bg) ───── */
+    /* ───── Header (matches LCX navbar bg) ───── */
     .bxw-header {
       display: flex;
       align-items: center;
@@ -178,7 +179,7 @@ function injectStyles(root: ShadowRoot): void {
       cursor: pointer;
     }
     .bxw-close-btn:hover { background: #ebebeb; color: #333; }
-    .bxw-close-btn:focus-visible { outline: 2px solid #FF5F00; outline-offset: 2px; }
+    .bxw-close-btn:focus-visible { outline: 2px solid #1a56ff; outline-offset: 2px; }
 
     /* ───── Status ───── */
     .bxw-status {
@@ -207,7 +208,7 @@ function injectStyles(root: ShadowRoot): void {
       gap: 16px;
     }
 
-    /* ───── User bubble (orange-tinted like BharatX bg-accent/80) ───── */
+    /* ───── User bubble (orange-tinted like LCX bg-accent/80) ───── */
     .bxw-row { display: flex; width: 100%; }
     .bxw-row-user { justify-content: flex-end; }
     .bxw-row-assistant { justify-content: flex-start; }
@@ -223,11 +224,11 @@ function injectStyles(root: ShadowRoot): void {
       padding: 10px 16px;
       border-radius: 16px;
       border-bottom-right-radius: 4px;
-      background: rgba(255, 95, 0, 0.12);
+      background: rgba(26, 86, 255, 0.12);
       color: #1a1a1a;
     }
 
-    /* ───── Assistant (full-width prose — no box, like BharatX main chat) ───── */
+    /* ───── Assistant (full-width prose — no box, like LCX main chat) ───── */
     .bxw-bubble-assistant {
       width: 100%;
       padding: 0;
@@ -241,7 +242,7 @@ function injectStyles(root: ShadowRoot): void {
       border-top: 1px solid #ebebeb;
     }
 
-    /* ───── Loading dots (BharatX bounce pattern) ───── */
+    /* ───── Loading dots (LCX bounce pattern) ───── */
     .bxw-dots {
       display: inline-flex;
       align-items: center;
@@ -283,11 +284,11 @@ function injectStyles(root: ShadowRoot): void {
       text-align: left;
       transition: border-color 0.12s, background 0.12s;
     }
-    .bxw-chip:hover { background: #fafafa; border-color: #FF5F00; color: #FF5F00; }
-    .bxw-chip:focus-visible { outline: 2px solid #FF5F00; outline-offset: 2px; }
+    .bxw-chip:hover { background: #fafafa; border-color: #1a56ff; color: #1a56ff; }
+    .bxw-chip:focus-visible { outline: 2px solid #1a56ff; outline-offset: 2px; }
     .bxw-chip:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* ───── Composer (matches BharatX muted input + orange glow) ───── */
+    /* ───── Composer (matches LCX muted input + orange glow) ───── */
     .bxw-composer-area {
       padding: 0 16px 12px;
       flex-shrink: 0;
@@ -305,8 +306,8 @@ function injectStyles(root: ShadowRoot): void {
     }
     .bxw-composer:focus-within {
       background: #fff;
-      border-color: rgba(255, 95, 0, 0.5);
-      box-shadow: 0 0 0 3px rgba(255, 95, 0, 0.08);
+      border-color: rgba(26, 86, 255, 0.5);
+      box-shadow: 0 0 0 3px rgba(26, 86, 255, 0.08);
     }
     .bxw-input {
       flex: 1;
@@ -328,7 +329,7 @@ function injectStyles(root: ShadowRoot): void {
       height: 36px;
       border: none;
       border-radius: 50%;
-      background: #FF5F00;
+      background: #1a56ff;
       color: #fff;
       cursor: pointer;
       display: flex;
@@ -337,7 +338,7 @@ function injectStyles(root: ShadowRoot): void {
       transition: background 0.12s;
     }
     .bxw-send:hover:not(:disabled) { background: #e65500; }
-    .bxw-send:focus-visible { outline: 2px solid #FF5F00; outline-offset: 2px; }
+    .bxw-send:focus-visible { outline: 2px solid #1a56ff; outline-offset: 2px; }
     .bxw-send:disabled { opacity: 0.3; cursor: not-allowed; background: #ccc; }
 
     /* ───── Footer ───── */
@@ -349,7 +350,7 @@ function injectStyles(root: ShadowRoot): void {
       flex-shrink: 0;
       text-align: center;
     }
-    .bxw-foot a { color: #FF5F00; font-weight: 500; text-decoration: none; }
+    .bxw-foot a { color: #1a56ff; font-weight: 500; text-decoration: none; }
     .bxw-foot a:hover { text-decoration: underline; }
   `;
   root.appendChild(s);
@@ -364,12 +365,12 @@ function syncSendState(input: HTMLTextAreaElement, sendBtn: HTMLButtonElement, c
   for (const c of chips) c.disabled = busy;
 }
 
-function createPanel(position: 'bottom-right' | 'bottom-left'): PanelEls {
+function createPanel(position: 'bottom-right' | 'bottom-left', apiBase: string): PanelEls {
   const panel = document.createElement('div');
   panel.className = `bxw-panel ${position === 'bottom-left' ? 'bxw-left' : 'bxw-right'} bxw-hidden`;
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
-  panel.setAttribute('aria-label', 'BharatX page assistant');
+  panel.setAttribute('aria-label', 'LCX AI Labs page assistant');
 
   // Header
   const header = document.createElement('div');
@@ -379,13 +380,11 @@ function createPanel(position: 'bottom-right' | 'bottom-left'): PanelEls {
   brand.className = 'bxw-brand';
   const logo = document.createElement('img');
   logo.className = 'bxw-brand-logo';
-  logo.alt = 'BharatX';
-  logo.src = 'data:image/svg+xml,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="%23FF5F00"/><text x="50%" y="54%" dominant-baseline="central" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="22" fill="white">B</text></svg>',
-  );
+  logo.alt = 'LCX';
+  logo.src = `${apiBase}/lcx-icon.png`;
   const brandLabel = document.createElement('span');
   brandLabel.className = 'bxw-brand-text';
-  brandLabel.textContent = 'BharatX';
+  brandLabel.textContent = 'LCX';
   brand.appendChild(logo);
   brand.appendChild(brandLabel);
 
@@ -446,7 +445,7 @@ function createPanel(position: 'bottom-right' | 'bottom-left'): PanelEls {
   const foot = document.createElement('div');
   foot.className = 'bxw-foot';
   foot.innerHTML =
-    'Answers based on this page only &middot; <a href="https://bharat0x.xyz" target="_blank" rel="noopener noreferrer">Powered by BharatX</a>';
+    'Answers based on this page only &middot; <a href="https://lcx.ai" target="_blank" rel="noopener noreferrer">Powered by LCX AI Labs</a>';
 
   // Assemble
   panel.appendChild(header);
@@ -652,10 +651,10 @@ async function sendUserMessage(text: string): Promise<void> {
 
 /* ── Public API ── */
 
-export function init(opts: BharatXWidgetInit): void {
-  if (!opts.siteKey) { console.error('[BharatXWidget] siteKey is required'); return; }
+export function init(opts: LCXWidgetInit): void {
+  if (!opts.siteKey) { console.error('[LCXWidget] siteKey is required'); return; }
   const apiBase = resolveApiBase(opts.apiBase);
-  if (!apiBase) { console.error('[BharatXWidget] apiBase is required (pass init({ apiBase }) or data-api-base on the script tag)'); return; }
+  if (!apiBase) { console.error('[LCXWidget] apiBase is required (pass init({ apiBase }) or data-api-base on the script tag)'); return; }
 
   const position = opts.position === 'bottom-left' ? 'bottom-left' : 'bottom-right';
 
@@ -682,7 +681,7 @@ export function init(opts: BharatXWidgetInit): void {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'bxw-launcher';
-  btn.setAttribute('aria-label', 'Open BharatX page assistant');
+  btn.setAttribute('aria-label', 'Open LCX AI Labs page assistant');
   const launcherIcon = document.createElement('span');
   launcherIcon.className = 'bxw-launcher-icon';
   launcherIcon.appendChild(svg('<path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/>', 18));
@@ -691,7 +690,7 @@ export function init(opts: BharatXWidgetInit): void {
   launcherLabel.textContent = 'Ask AI';
   btn.appendChild(launcherLabel);
 
-  const panelEls = createPanel(position);
+  const panelEls = createPanel(position, apiBase);
   wrap.appendChild(btn);
   wrap.appendChild(panelEls.panel);
   shadow.appendChild(wrap);
@@ -712,8 +711,8 @@ export function init(opts: BharatXWidgetInit): void {
   });
 }
 
-export function summarize(opts?: Partial<Pick<BharatXWidgetInit, 'selector'>>): void {
-  if (!active) { console.warn('[BharatXWidget] init() must be called first'); return; }
+export function summarize(opts?: Partial<Pick<LCXWidgetInit, 'selector'>>): void {
+  if (!active) { console.warn('[LCXWidget] init() must be called first'); return; }
   if (opts?.selector !== undefined) active.selector = opts.selector;
   active.panelEls.openPanel();
   void sendUserMessage('Please summarize this page in plain text for a general reader (a few short paragraphs).');

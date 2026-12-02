@@ -8,6 +8,7 @@ import { Metadata } from 'next';
 import { UIMessagePart } from 'ai';
 import { ChatMessage, ChatTools, CustomUIDataTypes } from '@/lib/types';
 import { formatISO } from 'date-fns';
+import { LCX_AI, absoluteUrl } from '@/lib/site-metadata';
 
 async function sleep(durationMs: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, durationMs));
@@ -38,9 +39,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const id = (await params).id;
   const chat = await fetchChatWithBackoff(id);
   const user = await getUser();
-  // if not chat, return BharatX Chat
+  // if not chat, return default chat title
   if (!chat) {
-    return { title: 'BharatX Chat' };
+    return { title: `${LCX_AI.shortName} Chat` };
   }
   let title;
   // if chat is public, return title
@@ -50,24 +51,24 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   // if chat is private, return title
   if (chat.visibility === 'private') {
     if (!user) {
-      title = 'BharatX Chat';
+      title = `${LCX_AI.shortName} Chat`;
     }
     if (user!.id !== chat.userId) {
-      title = 'BharatX Chat';
+      title = `${LCX_AI.shortName} Chat`;
     }
     title = chat.title;
   }
   return {
     title: title,
-    description: 'A search in BharatX',
+    description: `A financial AI search on ${LCX_AI.siteName}`,
     openGraph: {
       title: title,
-      url: `https://bharat0x.xyz/search/${id}`,
-      description: 'A search in BharatX',
-      siteName: 'BharatX',
+      url: absoluteUrl(`/search/${id}`),
+      description: LCX_AI.tagline,
+      siteName: LCX_AI.siteName,
       images: [
         {
-          url: `https://bharat0x.xyz/api/og/chat/${id}`,
+          url: absoluteUrl(`/api/og/chat/${id}`),
           width: 1200,
           height: 630,
         },
@@ -76,20 +77,20 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     twitter: {
       card: 'summary_large_image',
       title: title,
-      url: `https://bharat0x.xyz/search/${id}`,
-      description: 'A search in BharatX',
-      siteName: 'BharatX',
-      creator: '@bharatx',
+      url: absoluteUrl(`/search/${id}`),
+      description: LCX_AI.tagline,
+      siteName: LCX_AI.siteName,
+      creator: LCX_AI.creator,
       images: [
         {
-          url: `https://bharat0x.xyz/api/og/chat/${id}`,
+          url: absoluteUrl(`/api/og/chat/${id}`),
           width: 1200,
           height: 630,
         },
       ],
     },
     alternates: {
-      canonical: `https://bharat0x.xyz/search/${id}`,
+      canonical: absoluteUrl(`/search/${id}`),
     },
   } as Metadata;
 }

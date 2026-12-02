@@ -1,0 +1,1 @@
+export { LcxChatAssistantIcon, LCXLogoHeader } from '@/components/logos/lcx-chat-assistant';

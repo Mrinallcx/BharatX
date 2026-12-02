@@ -2,7 +2,6 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogClose, DialogContent } from '@/components/ui/dialog';
@@ -36,12 +35,12 @@ import {
   Crown02Icon,
   PencilEdit02Icon,
   PlusSignCircleIcon,
-  UserCircleIcon,
 } from '@hugeicons/core-free-icons';
 import { Attachment, ChatMessage, ChatTools, CustomUIDataTypes } from '@/lib/types';
 import { UseChatHelpers } from '@ai-sdk/react';
 import { ComprehensiveUserData } from '@/lib/user-data-server';
 import { cn } from '@/lib/utils';
+import { LcxUserChatIcon } from '@/components/logos/lcx-chat-assistant';
 
 // Enhanced Error Display Component
 interface EnhancedErrorDisplayProps {
@@ -419,16 +418,7 @@ const MessageEditor: React.FC<MessageEditorProps> = ({
         className="w-full"
       >
         <div className="flex items-start gap-2">
-          {user ? (
-            <Avatar className="size-7 rounded-md !p-0 !m-0 flex-shrink-0 self-start">
-              <AvatarImage src={user.image ?? ''} alt={user.name ?? ''} className="rounded-md !p-0 !m-0 size-7" />
-              <AvatarFallback className="rounded-md text-sm p-0 m-0 size-7">
-                {(user.name || user.email || '?').charAt(0)}
-              </AvatarFallback>
-            </Avatar>
-          ) : (
-            <HugeiconsIcon icon={UserCircleIcon} size={24} className="size-7 flex-shrink-0 self-start" />
-          )}
+          <LcxUserChatIcon />
           <div className="flex-1 grow min-w-0 bg-accent/80 rounded-2xl p-2 relative">
             <Textarea
               ref={textareaRef}
@@ -639,24 +629,7 @@ export const Message: React.FC<MessageProps> = ({
                           <div
                             className={`flex ${shouldTopAlignUser ? 'items-start' : 'items-center'} justify-start gap-2`}
                           >
-                            {user ? (
-                              <Avatar className="size-7 rounded-md !p-0 !m-0 flex-shrink-0 self-start">
-                                <AvatarImage
-                                  src={user.image ?? ''}
-                                  alt={user.name ?? ''}
-                                  className="rounded-md !p-0 !m-0 size-7 "
-                                />
-                                <AvatarFallback className="rounded-md text-sm p-0 m-0 size-7">
-                                  {(user.name || user.email || '?').charAt(0)}
-                                </AvatarFallback>
-                              </Avatar>
-                            ) : (
-                              <HugeiconsIcon
-                                icon={UserCircleIcon}
-                                size={24}
-                                className="size-7 flex-shrink-0 self-start"
-                              />
-                            )}
+                            <LcxUserChatIcon />
                             <div className="flex-1 grow min-w-0 bg-accent/80 rounded-2xl p-2">
                               <MarkdownRenderer content={part.text} isUserMessage={true} />
                               {message.parts?.filter((part) => part.type === 'file') &&
@@ -696,20 +669,7 @@ export const Message: React.FC<MessageProps> = ({
                       <div
                         className={`flex ${shouldTopAlignUser ? 'items-start' : 'items-center'} justify-start gap-2`}
                       >
-                        {user ? (
-                          <Avatar className="size-7 rounded-md !p-0 !m-0 flex-shrink-0 self-start">
-                            <AvatarImage
-                              src={user.image ?? ''}
-                              alt={user.name ?? ''}
-                              className="rounded-md !p-0 !m-0 size-7"
-                            />
-                            <AvatarFallback className="rounded-md text-sm p-0 m-0 size-7">
-                              {(user.name || user.email || '?').charAt(0)}
-                            </AvatarFallback>
-                          </Avatar>
-                        ) : (
-                          <HugeiconsIcon icon={UserCircleIcon} size={24} className="size-7 flex-shrink-0 self-start" />
-                        )}
+                        <LcxUserChatIcon />
                         <div className="flex-1 grow min-w-0 bg-accent/80 rounded-2xl p-2">
                           <MarkdownRenderer
                             content={

@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { CustomUIDataTypes } from '@/lib/types';
 import type { DataUIPart } from 'ai';
 import Image from 'next/image';
+import { withBasePath } from '@/lib/base-path';
 
 const Icons = {
   TrendUp: ({ className }: { className?: string }) => (
@@ -75,7 +76,7 @@ const SourceLogo: React.FC<{ source: 'Polymarket' | 'Kalshi'; className?: string
     <div className={cn('flex items-center justify-center rounded-full overflow-hidden', className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/kalshi-logo.svg"
+        src={withBasePath('/kalshi-logo.svg')}
         alt="Kalshi"
         width={20}
         height={20}

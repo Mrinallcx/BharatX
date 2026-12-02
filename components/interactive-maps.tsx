@@ -267,7 +267,7 @@ const InteractiveMapComponent = memo<InteractiveMapProps>(
         // Use shadcn theme tokens via Tailwind to adapt to theme
         const bg = isSelected ? 'bg-primary' : 'bg-background';
         const text = isSelected ? 'text-primary-foreground' : 'text-foreground';
-        const border = isSelected ? 'border-[hsl(var(--primary))]' : 'border-[hsl(var(--border))]';
+        const border = isSelected ? 'border-primary' : 'border-[hsl(var(--border))]';
         const html = `
           <div class="group relative">
             <div style="width:${markerPx}px;height:${markerPx}px"

@@ -1,22 +1,35 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { LCX_AI, getAppOrigin } from '@/lib/site-metadata';
+import { withBasePath } from '@/lib/base-path';
 
 export const metadata: Metadata = {
-  title: 'BharatX Lookout - Automated Search Monitoring',
+  title: 'Lookout — Automated financial intelligence',
   description:
-    'Schedule automated searches and get notified when they complete. Monitor trends, track developments, and stay informed with intelligent lookouts.',
-  keywords: 'automated search, monitoring, scheduled queries, AI lookouts, search automation, trend tracking',
+    'Schedule automated searches and get notified when they complete. Monitor markets, track developments, and stay informed with LCX AI Labs Lookout.',
+  keywords: [
+    'LCX Lookout',
+    'automated search',
+    'monitoring',
+    'scheduled queries',
+    'AI lookouts',
+    'finance monitoring',
+    'trend tracking',
+  ],
   openGraph: {
-    title: 'BharatX Lookout - Automated Search Monitoring',
-    description:
-      'Schedule automated searches and get notified when they complete. Monitor trends, track developments, and stay informed with intelligent lookouts.',
+    title: `Lookout | ${LCX_AI.siteName}`,
+    description: LCX_AI.tagline,
     type: 'website',
+    url: `${getAppOrigin()}/lookout`,
+    siteName: LCX_AI.siteName,
+    images: [{ url: withBasePath('/opengraph-image.jpg'), width: 1024, height: 537, type: 'image/jpeg' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BharatX Lookout - Automated Search Monitoring',
-    description:
-      'Schedule automated searches and get notified when they complete. Monitor trends, track developments, and stay informed with intelligent lookouts.',
+    title: `Lookout | ${LCX_AI.siteName}`,
+    description: LCX_AI.tagline,
+    creator: LCX_AI.creator,
+    images: [withBasePath('/twitter-image.jpg')],
   },
 };
 

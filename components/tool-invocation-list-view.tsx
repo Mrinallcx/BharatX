@@ -58,10 +58,11 @@ export const SearchLoadingState = ({
       icon: 'text-neutral-500',
     },
     blue: {
-      background: 'bg-blue-50 dark:bg-blue-950',
-      border: 'from-blue-200 via-blue-500 to-blue-200 dark:from-blue-400 dark:via-blue-500 dark:to-blue-700',
-      text: 'text-blue-500',
-      icon: 'text-blue-500',
+      background: 'bg-primary/10 dark:bg-primary/15',
+      border:
+        'from-primary/25 via-primary to-primary/25 dark:from-primary/35 dark:via-primary dark:to-primary/35',
+      text: 'text-primary',
+      icon: 'text-primary',
     },
   };
 

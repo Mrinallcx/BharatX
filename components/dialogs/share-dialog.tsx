@@ -27,7 +27,10 @@ export function ShareIconDialog({
   const [copied, setCopied] = useState(false);
 
   // Generate the share URL
-  const shareUrl = chatId ? `https://bharat0x.xyz/search/${chatId}` : '';
+  const appOrigin =
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') ||
+    (typeof window !== 'undefined' ? `${window.location.origin}/lcx-chat` : 'https://lcx.ai/lcx-chat');
+  const shareUrl = chatId ? `${appOrigin}/search/${chatId}` : '';
 
   const handleMakePublic = async () => {
     if (currentVisibility === 'public') return;
@@ -82,7 +85,7 @@ export function ShareIconDialog({
     if (navigator.share) {
       navigator
         .share({
-          title: 'ShareIcond Chat - BharatX',
+          title: 'Share LCX Chat',
           url: shareUrl,
         })
         .then(() => {

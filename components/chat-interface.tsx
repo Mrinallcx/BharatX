@@ -40,12 +40,14 @@ import { cn, DEFAULT_SEARCH_GROUP, SearchGroupId, invalidateChatsCache, isSearch
 import { requiresProSubscription, DEFAULT_MODEL_ID, isSelectableModel, isModelComingSoon } from '@/ai/providers';
 import { ConnectorProvider } from '@/lib/connectors';
 import { MarketTickerStrip, MARKET_TICKER_HEIGHT_CLASS } from '@/components/market-ticker-strip';
+import { LCXLogoFull } from '@/components/logos/lcx-logo-full';
 
 // State management imports
 import { chatReducer, createInitialState } from '@/components/chat-state';
 import { useDataStream } from './data-stream-provider';
 import { DefaultChatTransport } from 'ai';
 import { ChatMessage } from '@/lib/types';
+import { withBasePath } from '@/lib/base-path';
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
@@ -286,7 +288,7 @@ const ChatInterface = memo(
     const { messages, sendMessage, setMessages, regenerate, stop, status, error, resumeStream } = useChat<ChatMessage>({
       id: chatId,
       transport: new DefaultChatTransport({
-        api: '/api/search',
+        api: withBasePath('/api/search'),
         prepareSendMessagesRequest({ messages, body }) {
           // Use ref values to get current state
           return {
@@ -682,19 +684,12 @@ const ChatInterface = memo(
           <div className={`w-full max-w-[95%] sm:max-w-2xl space-y-6 p-0 mx-auto transition-all duration-300`}>
             {status === 'ready' && messages.length === 0 && (
               <div className="text-center m-0 mb-12">
-                <div className="inline-flex items-center gap-3">
-                  <Image
-                    src="/BharatX%20Logo%20Main%201.svg"
-                    alt="BharatX"
-                    width={160}
-                    height={40}
-                    className="h-10 w-auto object-contain"
-                    priority
-                  />
+                <div className="inline-flex items-center gap-2.5">
+                  <LCXLogoFull height={64} className="w-auto max-w-[min(88vw,340px)]" />
                   {isUserPro && (
-                    <h1 className="text-2xl font-baumans! leading-4 inline-block !px-3 !pt-1 !pb-2.5 rounded-xl shadow-sm !m-0 !mt-2 bg-gradient-to-br from-secondary/25 via-primary/20 to-accent/25 text-foreground ring-1 ring-ring/35 ring-offset-1 ring-offset-background dark:bg-gradient-to-br dark:from-primary dark:via-secondary dark:to-primary dark:text-foreground">
+                    <span className="text-sm font-baumans! leading-4 inline-flex items-center px-2.5 pt-0.5 pb-1.75 rounded-lg shadow-sm bg-gradient-to-br from-secondary/25 via-primary/20 to-accent/25 text-foreground ring-1 ring-ring/35 ring-offset-1 ring-offset-background dark:bg-gradient-to-br dark:from-primary dark:via-secondary dark:to-primary dark:text-foreground shrink-0">
                       Beta
-                    </h1>
+                    </span>
                   )}
                 </div>
               </div>
@@ -925,7 +920,7 @@ const ChatInterface = memo(
             <span className={`${ibmPlexSans.className} inline-flex items-center gap-1 rounded-lg shadow-sm ring-1 ring-ring/35 ring-offset-1 ring-offset-background bg-gradient-to-br from-secondary/25 via-primary/20 to-accent/25 text-foreground px-2.5 pt-0.5 pb-2 sm:pt-1 text-xs sm:text-sm leading-3 dark:bg-gradient-to-br dark:from-primary dark:via-secondary dark:to-primary dark:text-foreground`}>
               Initiated by{' '}
               <a
-                href="https://lcx.com/"
+                href="https://lcx.ai/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold hover:underline"

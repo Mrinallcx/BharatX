@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { withBasePath } from '@/lib/base-path';
 
 type TickerItem = {
   id: string;
@@ -50,7 +51,7 @@ export function MarketTickerStrip() {
 
     const loadTicker = async () => {
       try {
-        const response = await fetch('/api/market-ticker', { cache: 'no-store' });
+        const response = await fetch(withBasePath('/api/market-ticker'), { cache: 'no-store' });
         if (!response.ok) return;
         const payload = (await response.json()) as TickerApiResponse;
         if (!mounted || !payload?.success || !Array.isArray(payload.items)) return;

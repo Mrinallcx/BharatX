@@ -10,7 +10,11 @@ const jiti = createJiti(fileURLToPath(import.meta.url));
 jiti.import('./env/server.ts');
 jiti.import('./env/client.ts');
 
+const APP_BASE_PATH = '/lcx-chat';
+
 const nextConfig: NextConfig = {
+  // Served at https://lcx.ai/lcx-chat — landing stays at https://lcx.ai/
+  basePath: APP_BASE_PATH,
   // Prevent Turbopack from treating a parent lockfile/package.json as the workspace root.
   turbopack: {
     root: projectRoot,

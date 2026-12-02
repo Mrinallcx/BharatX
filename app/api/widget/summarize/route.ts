@@ -107,7 +107,7 @@ Rules:
   try {
     const { text } = await generateText({
       model: bharatX.languageModel(WIDGET_MODEL_ID),
-      system: `You are BharatX Page Summary. Today's date is ${new Date().toISOString().slice(0, 10)}.`,
+      system: `You are LCX AI Labs Page Summary. Today's date is ${new Date().toISOString().slice(0, 10)}.`,
       prompt: userPrompt,
       maxOutputTokens: 2048,
     });

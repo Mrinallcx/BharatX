@@ -35,12 +35,16 @@ export async function proxy(request: NextRequest) {
 
   // Redirect sign-in and sign-up routes to main page (disabled)
   if (authRoutes.some((route) => pathname.startsWith(route))) {
-    return NextResponse.redirect(new URL('/', request.url));
+    const url = request.nextUrl.clone();
+    url.pathname = '/';
+    return NextResponse.redirect(url);
   }
 
   // Temporarily disabled pages → main chat
   if (isPageTemporarilyDisabled(pathname)) {
-    return NextResponse.redirect(new URL('/', request.url));
+    const url = request.nextUrl.clone();
+    url.pathname = '/';
+    return NextResponse.redirect(url);
   }
 
   // All routes accessible to everyone - no authentication required
